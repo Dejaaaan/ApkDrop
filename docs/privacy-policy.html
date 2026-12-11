@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ApkDrop</title>
+  <style>
+    :root {
+      --bg: #f4f8f8;
+      --surface: #ffffff;
+      --text: #161d1c;
+      --muted: #3f4947;
+      --accent: #006d64;
+      --accent-soft: #e0f5f2;
+      --border: #d5e0de;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1314;
+        --surface: #141c1e;
+        --text: #e0e7e6;
+        --muted: #b1ccc7;
+        --accent: #4fd8ca;
+        --accent-soft: #123633;
+        --border: #263335;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    p, ul {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--accent-soft);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .summary-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">ApkDrop</span>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        <strong>Effective date:</strong> December 11, 2026 &nbsp;&middot;&nbsp;
+        <strong>Developer:</strong> Dejan Ivanović &nbsp;&middot;&nbsp;
+        <strong>Package:</strong> <code>com.aistudio.apkdrop.mrxqpw</code>
+      </p>
+    </header>
+
+    <div class="summary-box">
+      <strong>In short:</strong> ApkDrop lists installed apps and prepares APK files entirely on your
+      device. The developer does not collect, store, or transmit your app list, APK files, or personal
+      information. The app displays banner ads served by Google AdMob, which may collect certain device
+      and ad-related data under Google's privacy policy.
+    </div>
+
+    <p>
+      This Privacy Policy explains how <strong>Dejan Ivanović</strong> ("we", "us", or "our") handles
+      information when you use the <strong>ApkDrop</strong> Android application (the "App").
+    </p>
+
+    <h2>1. Information We Do Not Collect</h2>
+    <p>
+      ApkDrop does not require user registration, accounts, or sign-in, and we do not operate backend
+      servers for the App. We do not collect, transmit, sell, or store:
+    </p>
+    <ul>
+      <li>Your name, email address, phone number, or contact list</li>
+      <li>The list of applications installed on your device</li>
+      <li>APK files or split-APK bundles you inspect, export, or share</li>
+      <li>Photos, media, contacts, microphone recordings, or precise GPS location</li>
+    </ul>
+
+    <h2>2. On-Device Installed App &amp; APK Access</h2>
+    <p>
+      The core functionality of ApkDrop is to let you browse installed apps and share or save their APK
+      files. To provide this feature, the App performs the following actions locally on your device:
+    </p>
+    <ul>
+      <li>
+        <strong>App listing:</strong> Uses standard Android <code>PackageManager</code> APIs and
+        declared intent queries to display app names, icons, package names, version numbers, SDK levels,
+        update dates, and APK sizes. This information never leaves your device through the App.
+      </li>
+      <li>
+        <strong>Sharing APKs:</strong> When you choose to share one or more apps (or a split-APK
+        <code>.zip</code> bundle), ApkDrop temporarily copies the selected APK file(s) into its private
+        app cache and passes read-only access via Android's <code>FileProvider</code> solely to the
+        target app or recipient you choose in the Android share sheet. Temporary cached files older than
+        two hours are automatically deleted when the App starts.
+      </li>
+      <li>
+        <strong>Saving APKs locally:</strong> When you choose to save an APK, ApkDrop writes the file
+        only to the destination you select using Android's system file picker (Storage Access
+        Framework).
+      </li>
+      <li>
+        <strong>Clipboard:</strong> If you tap an app's package name, ApkDrop copies that text to your
+        device clipboard. The App does not read your clipboard.
+      </li>
+    </ul>
+    <p>
+      Once you share an APK file using another app (such as a messaging, email, or file-transfer app),
+      that transfer is governed by the privacy policy of the app you chose.
+    </p>
+
+    <h2>3. Advertising (Google AdMob)</h2>
+    <p>
+      ApkDrop displays banner advertisements using <strong>Google AdMob</strong> (Google Mobile Ads SDK),
+      a third-party advertising service provided by Google LLC. To deliver, personalize (where permitted),
+      measure, and protect ads against fraud, Google AdMob and its advertising partners may automatically
+      collect and process data including:
+    </p>
+    <ul>
+      <li>Device identifiers, such as the Android Advertising ID and App Set ID</li>
+      <li>IP address, which may be used to estimate approximate (coarse) location</li>
+      <li>Device and software attributes (e.g., device model, OS version, screen size, language)</li>
+      <li>Ad interaction data (e.g., ad impressions, views, clicks)</li>
+      <li>App performance, crash, and diagnostic telemetry related to ad serving</li>
+    </ul>
+    <p>
+      You can learn more about how Google handles this information here:
+    </p>
+    <ul>
+      <li><a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy Policy</a></li>
+      <li><a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">How Google uses information from sites or apps that use our services</a></li>
+      <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener noreferrer" target="_blank">Google AdMob Privacy &amp; Partner Policies</a></li>
+    </ul>
+
+    <h2>4. Managing Your Ad Preferences</h2>
+    <p>
+      You can limit or manage personalized advertising at any time on your Android device by opening
+      <strong>Settings &rarr; Google &rarr; Ads</strong> (exact path may vary by device) to reset or
+      delete your Advertising ID. You can also manage Google ad preferences at
+      <a href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">adssettings.google.com</a>.
+    </p>
+
+    <h2>5. Device Permissions</h2>
+    <p>ApkDrop requests only the minimal network permissions required to load banner ads:</p>
+    <ul>
+      <li><code>INTERNET</code> — allows Google AdMob to request and load advertisements.</li>
+      <li><code>ACCESS_NETWORK_STATE</code> — checks network connectivity before requesting ads.</li>
+    </ul>
+    <p>ApkDrop does not request broad external storage permissions or runtime dangerous permissions.</p>
+
+    <h2>6. Data Retention &amp; Security</h2>
+    <p>
+      Because we do not collect or host personal data on our own servers, we do not retain user data.
+      Temporary APK files copied to the App's internal cache for sharing stay on your device until they
+      are automatically purged (or until you clear the App's cache or uninstall the App). Data collected
+      by Google AdMob is transmitted over encrypted connections (HTTPS) and retained according to
+      Google's own retention policies.
+    </p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>
+      ApkDrop is a general-audience Android utility and is not directed to children under the age of 13
+      (or the applicable minimum age in your jurisdiction). We do not knowingly collect personal
+      information from children. If you believe a child has provided personal information to us directly,
+      please contact us and we will promptly delete it.
+    </p>
+
+    <h2>8. Your Privacy Rights</h2>
+    <p>
+      Depending on where you live (such as the European Economic Area, United Kingdom, or certain U.S.
+      states), you may have rights to access, correct, delete, or restrict the processing of your
+      personal data, or to opt out of targeted advertising. Because we do not store personal data
+      ourselves, you can exercise ad-related controls directly via your Android ad settings and Google's
+      privacy tools linked above, or contact us by email for assistance.
+    </p>
+
+    <h2>9. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time—for example, if we add new features or update
+      third-party SDKs. Any changes will be posted on this page with an updated effective date.
+    </p>
+
+    <h2>10. Contact Us</h2>
+    <p>
+      If you have any questions or requests regarding this Privacy Policy or ApkDrop, please contact:
+    </p>
+    <p>
+      <strong>Dejan Ivanović</strong><br />
+      Email: <a href="mailto:jednostavne.aplikacije@gmail.com">jednostavne.aplikacije@gmail.com</a>
+    </p>
+
+    <footer>
+      &copy; 2026 Dejan Ivanović. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import android.view.ViewGroup
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
@@ -17,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -27,6 +29,9 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -41,6 +46,7 @@ object AdConfig {
 
 @Composable
 fun AdBannerBar(
+    isAdsReady: Boolean = true,
     modifier: Modifier = Modifier,
     adUnitId: String = AdConfig.BANNER_AD_UNIT_ID
 ) {
@@ -68,7 +74,7 @@ fun AdBannerBar(
     }
 
     val context = LocalContext.current
-    var isAdLoaded by remember { mutableStateOf(false) }
+    val lifecycleOwner = LocalLifecycleOwner.current
 
     Surface(
         modifier = modifier
@@ -78,34 +84,56 @@ fun AdBannerBar(
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 2.dp
     ) {
+        if (!isAdsReady) return@Surface
+
         BoxWithConstraints(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
+            if (maxWidth <= 0.dp) return@BoxWithConstraints
+
             val adWidthDp = maxWidth.value.toInt().coerceAtLeast(320)
             val adSize = remember(adWidthDp) {
                 AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, adWidthDp)
             }
+            var isAdLoaded by remember(adUnitId, adSize) { mutableStateOf(false) }
 
             val adView = remember(adUnitId, adSize) {
-                AdView(context).apply {
-                    this.adUnitId = adUnitId
-                    setAdSize(adSize)
-                    adListener = object : AdListener() {
-                        override fun onAdLoaded() {
-                            isAdLoaded = true
-                        }
+                runCatching {
+                    AdView(context).apply {
+                        this.adUnitId = adUnitId
+                        setAdSize(adSize)
+                        adListener = object : AdListener() {
+                            override fun onAdLoaded() {
+                                isAdLoaded = true
+                            }
 
-                        override fun onAdFailedToLoad(error: LoadAdError) {
-                            isAdLoaded = false
+                            override fun onAdFailedToLoad(error: LoadAdError) {
+                                isAdLoaded = false
+                            }
                         }
+                        loadAd(AdRequest.Builder().build())
                     }
-                    loadAd(AdRequest.Builder().build())
+                }.getOrNull()
+            } ?: return@BoxWithConstraints
+
+            DisposableEffect(lifecycleOwner, adView) {
+                val observer = LifecycleEventObserver { _, event ->
+                    when (event) {
+                        Lifecycle.Event.ON_RESUME -> adView.resume()
+                        Lifecycle.Event.ON_PAUSE -> adView.pause()
+                        else -> Unit
+                    }
+                }
+                lifecycleOwner.lifecycle.addObserver(observer)
+                onDispose {
+                    lifecycleOwner.lifecycle.removeObserver(observer)
                 }
             }
 
             DisposableEffect(adView) {
                 onDispose {
+                    (adView.parent as? ViewGroup)?.removeView(adView)
                     adView.destroy()
                 }
             }
@@ -124,12 +152,14 @@ fun AdBannerBar(
                     )
                 }
 
-                AndroidView(
-                    factory = { adView },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = if (isAdLoaded) 4.dp else 0.dp)
-                )
+                key(adView) {
+                    AndroidView(
+                        factory = { adView },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = if (isAdLoaded) 4.dp else 0.dp)
+                    )
+                }
             }
         }
     }

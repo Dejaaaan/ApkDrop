@@ -107,6 +107,7 @@ import com.example.util.Formatters
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ApkDropScreen(
+    isAdsReady: Boolean = false,
     viewModel: ApkDropViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -169,7 +170,7 @@ fun ApkDropScreen(
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
         contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        bottomBar = { AdBannerBar() }
+        bottomBar = { AdBannerBar(isAdsReady = isAdsReady) }
     ) { innerPadding ->
         BoxWithConstraints(
             modifier = Modifier
