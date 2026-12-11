@@ -1,0 +1,6 @@
+{
+  "name": "ApkDrop",
+  "description": "Browse installed apps on your device and effortlessly share or export their APK files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
