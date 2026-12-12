@@ -32,6 +32,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.BuildConfig
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -39,9 +40,8 @@ import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 
 object AdConfig {
-    // Official Google AdMob test adaptive banner ad unit ID.
-    // Replace with your live AdMob Banner Ad Unit ID before releasing to Google Play.
-    const val BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"
+    // Uses Google's official test ad unit ID in debug builds and your live AdMob unit ID in release builds.
+    val BANNER_AD_UNIT_ID: String = BuildConfig.ADMOB_BANNER_AD_UNIT_ID
 }
 
 @Composable
